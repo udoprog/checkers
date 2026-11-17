@@ -65,7 +65,9 @@ use std::num::NonZeroUsize;
 #[proc_macro_attribute]
 pub fn test(args: TokenStream, item: TokenStream) -> TokenStream {
     let input = syn::parse_macro_input!(item as syn::ItemFn);
-    let args = syn::parse_macro_input!(args as syn::AttributeArgs);
+    let args = syn::parse_macro_input!(
+        args with syn::punctuated::Punctuated::<syn::Meta, syn::Token![,]>::parse_terminated
+    );
 
     let ret = &input.sig.output;
     let name = &input.sig.ident;
@@ -74,11 +76,9 @@ pub fn test(args: TokenStream, item: TokenStream) -> TokenStream {
     let vis = input.vis;
 
     for attr in attrs {
-        if attr.path.is_ident("test") {
+        if attr.path().is_ident("test") {
             let msg = "second test attribute is supplied";
-            return syn::Error::new_spanned(&attr, msg)
-                .to_compile_error()
-                .into();
+            return syn::Error::new_spanned(attr, msg).to_compile_error().into();
         }
     }
 
@@ -93,7 +93,7 @@ pub fn test(args: TokenStream, item: TokenStream) -> TokenStream {
     let mut verify = None::<syn::Ident>;
 
     for arg in args {
-        if let syn::NestedMeta::Meta(syn::Meta::NameValue(namevalue)) = arg {
+        if let syn::Meta::NameValue(namevalue) = arg {
             let ident = namevalue.path.get_ident();
             if ident.is_none() {
                 let msg = "Must have specified ident";
@@ -102,8 +102,11 @@ pub fn test(args: TokenStream, item: TokenStream) -> TokenStream {
                     .into();
             }
             match ident.unwrap().to_string().to_lowercase().as_str() {
-                "capacity" => match &namevalue.lit {
-                    syn::Lit::Int(expr) => {
+                "capacity" => match &namevalue.value {
+                    syn::Expr::Lit(syn::ExprLit {
+                        lit: syn::Lit::Int(expr),
+                        ..
+                    }) => {
                         capacity = match expr.base10_parse::<NonZeroUsize>() {
                             Ok(n) => n,
                             _ => {
@@ -125,8 +128,11 @@ pub fn test(args: TokenStream, item: TokenStream) -> TokenStream {
                         .into();
                     }
                 },
-                "verify" => match &namevalue.lit {
-                    syn::Lit::Str(expr) => {
+                "verify" => match &namevalue.value {
+                    syn::Expr::Lit(syn::ExprLit {
+                        lit: syn::Lit::Str(expr),
+                        ..
+                    }) => {
                         verify = Some(match expr.parse::<syn::Ident>() {
                             Ok(ident) => ident,
                             Err(..) => {
