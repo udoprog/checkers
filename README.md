@@ -149,9 +149,9 @@ fn test_event_inspection() {
 ```
 
 [test file]: https://doc.rust-lang.org/cargo/guide/project-layout.html
-[checkers-allocator]: https://docs.rs/checkers/latest/checkers/struct.Allocator.html
+[checkers-allocator]: https://docs.rs/checkers/0.7.1/checkers/struct.Allocator.html
 [checkers-test]: https://docs.rs/checkers/latest/checkers/attr.test.html
-[checkers-with]: https://docs.rs/checkers/latest/checkers/fn.with.html
+[checkers-with]: https://docs.rs/checkers/0.7.1/checkers/fn.with.html
 [global allocator]: https://doc.rust-lang.org/std/alloc/trait.GlobalAlloc.html
 [integration tests]: https://doc.rust-lang.org/book/ch11-03-test-organization.html#integration-tests
 [mismatched layout]: https://doc.rust-lang.org/std/alloc/trait.GlobalAlloc.html#safety
