@@ -149,7 +149,7 @@
 //!
 //! [test file]: https://doc.rust-lang.org/cargo/guide/project-layout.html
 //! [checkers-allocator]: crate::Allocator
-//! [checkers-test]: https://docs.rs/checkers/latest/checkers/attr.test.html
+//! [checkers-test]: crate::test
 //! [checkers-with]: crate::with
 //! [global allocator]: https://doc.rust-lang.org/std/alloc/trait.GlobalAlloc.html
 //! [integration tests]: https://doc.rust-lang.org/book/ch11-03-test-organization.html#integration-tests
@@ -293,7 +293,7 @@ impl Drop for MuteGuard {
 /// Verify the state of the allocator.
 ///
 /// Note: this macro is used by default if the `verify` parameter is not
-/// specified in [`#[checkers::test]`](attr.test.html).
+/// specified in [`#[checkers::test]`](crate::test).
 ///
 /// Currently performs the following tests:
 /// * Checks that each allocation has an exact corresponding deallocation,
